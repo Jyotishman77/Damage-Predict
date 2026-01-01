@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Earthquake Damage Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Earthquake Damage Prediction System</h1>
+
+    <!-- ========================= -->
+    <!-- SINGLE BUILDING INPUT -->
+    <!-- ========================= -->
+    <h2>Single Building Input</h2>
+
+    <form method="POST" class="form-card">
+
+        <label>Building Age (years)</label>
+        <input type="number"
+               name="building_age"
+               placeholder="e.g., 52"
+               min="0"
+               required>
+
+        <label>Number of Floors</label>
+        <input type="number"
+               name="floors"
+               placeholder="e.g., 3"
+               min="1"
+               required>
+
+        <label>Construction Material</label>
+        <select name="material" required>
+            <option value="" disabled selected>Select material</option>
+            <option value="Masonry">Masonry</option>
+            <option value="RCC">RCC</option>
+        </select>
+
+        <label>Soil Type</label>
+        <select name="soil_type" required>
+            <option value="" disabled selected>Select soil type</option>
+            <option value="Dense">Dense</option>
+            <option value="Soft">Soft</option>
+        </select>
+
+        <label>Seismic Zone</label>
+        <select name="seismic_zone" required>
+            <option value="" disabled selected>Select seismic zone</option>
+            <option value="III">Zone III</option>
+            <option value="IV">Zone IV</option>
+            <option value="V">Zone V</option>
+        </select>
+
+        <label>PGA (Peak Ground Acceleration)</label>
+        <input type="number"
+               step="0.001"
+               name="pga"
+               placeholder="e.g., 0.205"
+               required>
+
+        <button type="submit" name="submit_single">
+            Predict Damage
+        </button>
+
+    </form>
+
+    <!-- ========================= -->
+    <!-- SINGLE RESULT -->
+    <!-- ========================= -->
+    {% if prediction %}
+        <div class="result {{ prediction|lower }}">
+            Predicted Damage Level: <strong>{{ prediction }}</strong>
+        </div>
+    {% endif %}
+
+    <!-- ========================= -->
+    <!-- EXCEL UPLOAD -->
+    <!-- ========================= -->
+    <h2>Batch Prediction (Excel Upload)</h2>
+
+    <form method="POST" enctype="multipart/form-data" class="upload-box">
+
+        <p>
+            Upload Excel / CSV file with columns:
+            <br>
+            <strong>
+                building_age, floors, material, soil_type, seismic_zone, pga
+            </strong>
+        </p>
+
+        <input type="file" name="excel_file" accept=".csv,.xlsx" required>
+
+        <button type="submit" name="submit_excel">
+            Upload & Predict
+        </button>
+
+    </form>
+
+    <!-- ========================= -->
+    <!-- DOWNLOAD LINK -->
+    <!-- ========================= -->
+    {% if uploaded_file_name %}
+        <a href="{{ url_for('download', file=uploaded_file_name) }}"
+           class="download-link">
+            Download Predicted File
+        </a>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+
+
